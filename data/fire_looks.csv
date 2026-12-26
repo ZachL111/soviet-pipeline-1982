@@ -1,0 +1,24 @@
+month,test,nights,nights_used,clear_looks_per_cell_near_a_line,fires_near_a_line,fires_30_to_60_km_away
+198201,"night, limit 0.15",31,31,,,
+198202,"night, limit 0.15",28,28,,,
+198203,"night, limit 0.15",31,31,,,
+198204,"night, limit 0.15",30,27,,,
+198205,"night, limit 0.15",31,5,,,
+198206,"night, limit 0.15",30,0,,,
+198207,"night, limit 0.15",31,1,,,
+198208,"night, limit 0.15",31,18,,,
+198209,"night, limit 0.15",30,23,,,
+198210,"night, limit 0.15",31,31,,,
+198211,"night, limit 0.15",30,30,,,
+198212,"night, limit 0.15",31,29,,,
+198205,morning,,,3.2,4,3
+198206,morning,,,12.0,3,6
+198206,afternoon,,,10.5,5,6
+198207,morning,,,19.4,9,13
+198207,afternoon,,,15.8,1,5
+198208,morning,,,8.9,5,9
+198208,afternoon,,,7.9,0,1
+198305,morning,,,1.1,0,0
+198306,morning,,,14.6,4,13
+198307,morning,,,20.3,8,10
+198308,morning,,,9.8,3,6

@@ -1,0 +1,178 @@
+Numbers of the paper "Damaged Forest at the Site of the Soviet Gas Pipeline Explosion of 10 March 1982"
+
+Section 2. The place
+  [PASS] distance from Sverdlovsk, km: 399.0
+  [PASS] the new line runs more than 200 m from the older ones from, to (km from the centre): -1.36 2.70
+  [PASS] largest distance between them, km: 1.054
+  [PASS] the pipe passes east of the centre at, m: 54.6
+  [PASS] places where the lines part, and those between 326 and 499 km from Sverdlovsk: (10, [400])
+  [PASS] largest distance of the lines at these places, km, lowest and highest: 0.51 1.57
+  [PASS] length of the partings at 325, 400 and 500 km, km: 18 4 1.40
+
+Section 3. The images
+  [PASS] images in the catalogue 1975 to 1985, usable ones: (142, 37)
+  [PASS] usable images between 30 July 1981 and 5 August 1982: 0
+  [PASS] images fitted, those with a shift of more than 45 m: (19, ['1979-09-17', '1980-10-15'])
+  [PASS] red on the strip of the new line divided by the land beside it, October 1980 to September 1982: 0.995 1.157 1.250 1.714 1.595
+  [PASS] the same as a difference of reflectance, August and September 1982: 0.0323 0.0353
+
+Section 4. The scar in the leaf images
+  [PASS] 1982-08-05 fall of the index west, east: 0.1342 0.1283
+  [PASS] 1982-09-01 fall of the index west, east: 0.0855 0.0902
+  [PASS] 1983-06-16 fall of the index west, east: 0.1029 0.1074
+  [PASS] 1984-08-06 fall of the index west, east: 0.0149 0.0808
+  [PASS] 1985-06-22 fall of the index west, east: 0.0790 0.1492
+  [PASS] 1985-08-09 fall of the index west, east: 0.0237 0.0739
+  [PASS] cells in the two zones: (20, 20)
+  [PASS] rise of red in reflectance, smallest and largest of the six values: 0.0042 0.0116
+  [PASS] fall west more than 80 m from the roads of the pit: 0.1034 0.0668 0.0896
+  [PASS] 1976-07-21 near infrared west, east, divided by the forest around: 0.860 0.840
+  [PASS] 1981-07-30 near infrared west, east, divided by the forest around: 0.837 0.823
+  [PASS] 1982-08-05 near infrared west, east, divided by the forest around: 0.714 0.664
+  [PASS] 1982-09-01 near infrared west, east, divided by the forest around: 0.750 0.686
+  [PASS] 1983-06-16 near infrared west, east, divided by the forest around: 0.772 0.715
+  [PASS] 1984-08-06 near infrared west, east, divided by the forest around: 0.910 0.789
+  [PASS] 1985-06-22 near infrared west, east, divided by the forest around: 0.840 0.743
+  [PASS] 1985-08-09 near infrared west, east, divided by the forest around: 0.893 0.756
+  [PASS] part of the darkness that was there on 30 July 1981, lowest and highest: 0.527 0.715
+  [PASS] stretch measured, km from the centre: -7.14 9
+  [PASS] places of the largest loss of near infrared on this stretch, m from the centre: 60 60 60 60 60 0
+  [PASS] how much smaller the largest loss elsewhere is, west in three images, east in three images: 0.0187 0.0151 0.0150 0.0113 0.0019 0.0034
+  [PASS] these losses in scatters, smallest and largest: 3.44 4.65
+  [PASS] the losses in reflectance, smallest and largest: 0.0268 0.0384
+  [PASS] 16 June 1983 with 90 to 300 m in the east: place of the largest loss there, m, and how much larger it is than at the site: 4800 0.002
+  [PASS] the index on this stretch: places of the largest fall in the west, m: 60 60 60
+  [PASS] the index in the east: how much more it fell elsewhere, smallest and largest of the three images: 0.038 0.105
+  [PASS] spot 0.6 km south of the centre, near infrared divided by the forest: 30 July 1981, lowest of the other summers: 0.858 0.982
+  [PASS] red of the forest on 6 August 1984, and highest on the other days of Table 1 after 1981: 0.1070 0.0647
+  [PASS] fall at 120 to 180 m from the centre: 0.1590 0.1192 0.1216
+  [PASS] fall at 360 to 420 m from the centre: 0.0086 -0.0022 0.0175
+  [PASS] distance at which half of it is left, m: 301.5 293.7 311.5
+  [PASS] 1982-08-05 places in the forest around, with as large a fall on both sides: (317, 0)
+  [PASS] 1982-08-05 largest fall on both sides among them, against the site: 0.0626 0.1228
+  [PASS] 1982-08-05 places as dark as the site before the event: 7
+  [PASS] 1982-09-01 places in the forest around, with as large a fall on both sides: (518, 0)
+  [PASS] 1982-09-01 largest fall on both sides among them, against the site: 0.0488 0.0934
+  [PASS] 1982-09-01 places as dark as the site before the event: 11
+  [PASS] 1983-06-16 places in the forest around, with as large a fall on both sides: (518, 0)
+  [PASS] 1983-06-16 largest fall on both sides among them, against the site: 0.0609 0.0990
+  [PASS] 1983-06-16 places as dark as the site before the event: 11
+
+Section 5. The snow images
+  [PASS] 1981-02-18 red west, east, divided by the forest around: 0.949 0.812
+  [PASS] 1981-03-08 red west, east, divided by the forest around: 1.006 0.872
+  [PASS] 1983-02-08 red west, east, divided by the forest around: 1.274 0.958
+  [PASS] 1983-02-24 red west, east, divided by the forest around: 1.144 0.951
+  [PASS] 1983-03-05 red west, east, divided by the forest around: 1.564 0.886
+  [PASS] 1983-03-12 red west, east, divided by the forest around: 1.355 0.925
+  [PASS] cells in the two zones: (6, 11)
+  [PASS] rise of red at equal distances, 90 to 150 m, west, east: 1.524 1.488
+  [PASS] rise of red at equal distances, 150 to 210 m, west, east: 1.218 1.141
+  [PASS] rise of red at equal distances, 210 to 270 m, west, east: 1.074 1.075
+  [PASS] rise of red at equal distances, 150 to 270 m, west, east: 1.134 1.105
+  [PASS] 1983-02-08 places, with as large a rise west, east, on both sides: (517, 23, 53, 11)
+  [PASS] 1983-02-24 places, with as large a rise west, east, on both sides: (517, 32, 38, 13)
+  [PASS] 1983-03-05 places, with as large a rise west, east, on both sides: (517, 2, 118, 1)
+  [PASS] 1983-03-12 places, with as large a rise west, east, on both sides: (517, 5, 37, 2)
+  [PASS] largest rise along the detour in the four images, west, m from the centre: [-180, 0, -180, -180]
+  [PASS] the same, east: [-60, 0, -480, 0]
+
+Section 6. Comparison places along the lines
+  [PASS] two-sided fall, smallest of the images: value of the site, places as good, km, expected in 4.3 km: 0.0428 23 1439 0.0687
+  [PASS] the same, only where a strip is seen: value of the site, places as good, km, expected in 4.3 km: 0.0428 10 989 0.0435
+  [PASS] best two-sided fall within 240 m: value of the site, places as good, km, expected in 4.3 km: 0.0733 4 1439 0.0120
+  [PASS] the same, only where a strip is seen: value of the site, places as good, km, expected in 4.3 km: 0.0733 2 989 0.0087
+  [PASS] two-sided fall, season from 15 June: value of the site, places as good, km, expected in 4.3 km: 0.0856 3 1685 0.0077
+  [PASS] half discs, first measure: value of the site, places as good, km, expected in 4.3 km: 0.0492 71 1390 0.2196
+  [PASS] the same, with the later images: value of the site, places as good, km, expected in 4.3 km: 0.0492 166 2637 0.2706
+  [PASS] the same, only where a strip is seen: value of the site, places as good, km, expected in 4.3 km: 0.0492 17 850 0.0860
+  [PASS] half discs, near infrared alone: value of the site, places as good, km, expected in 4.3 km: 0.0431 246 1390 0.7609
+  [PASS] half discs, second measure: value of the site, places as good, km, expected in 4.3 km: 2.3820 15 1386 0.0465
+  [PASS] the same, with the later images: value of the site, places as good, km, expected in 4.3 km: 2.3820 30 2629 0.0491
+  [PASS] the same, only where a strip is seen: value of the site, places as good, km, expected in 4.3 km: 2.3820 6 846 0.0305
+  [PASS] the same, with the smallest image in place of the mean: value of the site, places as good, km, expected in 4.3 km: -0.0984 430 1386 1.3343
+  [PASS] two-sided fall with the images of 1982 and 1983 alone: places, km, expected in 4.3 km: 11 840 0.0563
+  [PASS] 19 further variants (one image enough, smallest image, both pairs of years, strip seen): expected in 4.3 km: 0.0077 0.0384 0.0452 0.0466 0.0632 0.0706 0.1314 0.1887 0.1945 0.2071 0.2380 0.2552 0.2812 0.6766 0.7351 0.8312 1.3888 1.9672 2.0053
+  [PASS] the first count, with the site at 0.086 in two images chosen by eye: places, expected in 4.3 km: 1 0.0030
+  [PASS] pieces of 2 km with a strip in sight, and within 150 m of the mapped line, north: (684, 669)
+  [PASS] the same, south: (182, 98)
+
+Section 7. The size
+  [PASS] area above half of the deepest value, index and near infrared, ha: 19.08 16.56
+  [PASS] index, west and east of the pipe, ha: 14.04 5.04
+  [PASS] near infrared, west of the pipe, and cells east of it that lie apart, ha: 16.56 0 5.76
+  [PASS] reach of the patch in the index to the west and to the east of the pipe, m: 386 174
+  [PASS] centre of the scar, degrees: 60.42196 60.26249
+  [PASS] the centre lies west of the pipe by, m: 85.1
+  [PASS] the two roads of the pit end at, m from the centre of the patch: 50 290
+  [PASS] circles of 19 and 27 ha, radius in m: 245.9 293.2
+  [PASS] heat radius of a pipe of 1420 mm at 75 atmospheres, m, and its circle in ha: 390.3 47.9
+  [PASS] ratio of the radii: 0.630 0.751
+  [PASS] Maple Creek, Saskatchewan: heat radius, circle of the burnt ground, ratio: 307 164 0.540
+  [PASS] Latchford, Ontario: heat radius, circle of the burnt ground, ratio: 239 123 0.510
+  [PASS] Rapid City, Manitoba: heat radius, circle of the burnt ground, ratio: 262 250 0.950
+
+Section 8. Works at the place, and NOAA-7
+  [PASS] distance of the line to Novopskov from the centre, m: 79.4
+  [PASS] three older lines, m: 723.7 779.6
+  [PASS] two power lines, m along the pipe to the south: 668.5 714.1
+  [PASS] the two roads of the pit end at, m from the pipe: 35.2 10.9
+  [PASS] outlined edge of the pit, m west of the pipe: 368 597
+  [PASS] red of the ground at the pit end of the northern road, divided by the forest: 1.035 1.413 1.261 1.279
+  [PASS] clear passes on 10 and 11 March 1982, highest night excess: 10 0.0090
+  [PASS] share of fires of 1 h on 10 March that no pass would see, lowest and highest: 0.902 0.935
+  [PASS] share of fires of 6 h on 10 March that no pass would see, lowest and highest: 0.553 0.615
+  [PASS] share of fires of 12 h on 10 March that no pass would see, lowest and highest: 0.246 0.328
+  [PASS] share of fires of 24 h on 10 March that no pass would see, lowest and highest: 0.027 0.063
+
+Section 9. A very large scar along the lines
+  [PASS] northern line: sections of 100 km brightest within 60 m of the mapped line, all sections, mean height there and scatter, thousandths: 19 19 16.24 0.18
+  [PASS] southern line: sections of 100 km brightest within 60 m of the mapped line, all sections, mean height there and scatter, thousandths: 13 15 3.59 0.11
+  [PASS] km judged north of 57.5 N on the northern and the southern line, and together: (1048, 408, 1456)
+  [PASS] km judged weakly south of 57.5 N: 280
+  [PASS] km of the two lines, 1,836 and 1,748, that are not judged: 1848
+  [PASS] places with a patch of 40 ha or more, those that do not last, lasting ones: (239, 215, 24)
+  [PASS] places that do not last and have no image without the loss in the same summer or later: 0
+  [PASS] lasting places without a verdict by eye: 0
+  [PASS] forest fire near Noyabrsk, 26 July and 2 September 1982, 26 June 1983, ha: 289 2360 1985
+  [PASS] night passes over Tobolsk in April 1982, highest excess near the line: 34 0.0620
+  [PASS] the longest gap between them: ('1982-04-09T00:09', '1982-04-19T21:59')
+  [PASS] line within 100 km of Tobolsk, km, and the part that could be judged: (200, 144)
+  [PASS] places with a patch, those that last, those darker in 1982 only: (106, 23, 6)
+  [PASS] places against the images of 1975 and 1976, those darker after 1981: (57, 21)
+  [PASS] both searches together: places, those ruled out by other images, those looked at by eye: (163, 113, 50)
+  [PASS] comparison of 1984 and 1985, those that last: (28, 5)
+  [PASS] patch of the site by the same rule, ha: 29.52 14.76 27
+  [PASS] nights of 1982 used for the search of fires: 254
+  [PASS] clear looks at a place near a line in June 1982, morning and afternoon: 12 10.50
+  [PASS] warm places at night within 15 km of a line in 1982: 5
+  [PASS] spots of July and August hot on one day only, km from the mapped line: [6, 10]
+
+Section 10. The energy of the gas
+  [PASS] gas in 1 km of the pipe, t, and its heat, TJ: 93.5 4.7
+  [PASS] three kilotons of TNT, TJ, and the length of pipe with the same heat, km: 12.55 2.69
+
+Figure 2
+  [PASS] largest difference between the curves of the figure and the recomputed ones: 0.1
+
+Only read, not recomputed here
+  the list of ten partings of the lines, the length of the two trunk lines
+  and the gaps of the map (from the complete map, OpenStreetMap)
+  the result of the rule that was fixed first (patches of 3 ha away from the
+  strip)
+  the comparison of the 142 images of the catalogue with the place
+  the two-sided falls and the losses in half discs at the points along the
+  lines, the search for a strip and the profiles across the lines (from
+  about 6,000 cut-outs of images)
+  the share of the ground that NOAA-7 saw in each pass
+  the large patches, the patches near Tobolsk and what was seen in them by
+  eye
+  the hot cells, the fire looks and the passes over Tobolsk
+  the burnt and heated areas of the three other bursts and that near Ufa
+  the earthquake bulletin
+  the view on 7 May and 30 June 1982 (checked in a separate session)
+  the clouds in the images of 25 June and 2 July 1983, and the wrong sweep
+  in that of 16 June 1983 (seen by eye)
+  the catalogue of the European Space Agency
+
+ALL 135 CHECKS PASSED

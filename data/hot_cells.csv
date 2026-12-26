@@ -1,0 +1,33 @@
+date,time_utc,latitude,longitude,distance_from_the_mapped_line_km,k_at_3.7_um,k_at_11_um,test,remark
+1982-04-28,23:34,56.71,65.42,13,290.2,226.6,night,"257 counts above its neighbours, one wrong bit gives 256; probably bad data"
+1982-05-06,,63.45,75.51,7,287.0,262.5,night,"twilight, at the level of the noise"
+1982-08-31,00:05,61.29,63.11,1,300.8,279.8,night,"bare ground beside the airfield near Yugorsk, one night only, not explained"
+1982-10-20,23:58,59.94,71.51,8,307.8,262.7,night,"about 480 counts above its neighbours (460 to 520), one wrong bit gives 512; probably bad data"
+1982-12-31,,60.36,71.9,10,279.6,239.2,night,bad lines
+1982-05-01,,55.34,61.44,7,300.5,282.0,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-05-11,,60.76,72.86,15,307.1,278.3,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-05-11,,60.68,72.64,7,300.2,279.8,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-05-12,,61.26,74.93,1,298.7,276.2,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-06-08,,55.27,61.41,14,296.4,275.3,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-06-20,,60.69,72.72,9,302.6,287.3,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-06-25,,60.65,72.75,4,298.9,282.7,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-06-09,,61.29,75.10,8,316.8,300.1,afternoon,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-06-17,,59.53,60.29,3,310.5,286.8,afternoon,small cloud in sunlight
+1982-06-19,,55.34,56.31,13,311.8,285.4,afternoon,small cloud in sunlight
+1982-06-22,,61.42,74.66,12,311.0,293.5,afternoon,small cloud in sunlight
+1982-06-26,,60.72,72.89,10,320.4,300.4,afternoon,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-01,,61.22,74.95,2,301.6,284.0,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-04,,60.73,72.69,13,295.0,276.6,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-16,,60.70,72.81,10,302.3,276.6,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-16,,60.62,72.58,2,297.5,276.2,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-20,,60.62,72.58,2,297.8,277.8,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-23,,60.19,71.54,10,315.7,296.2,morning,"one day only, probably a forest fire"
+1982-07-24,,55.34,61.44,7,300.0,283.9,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-26,,60.75,72.78,15,301.9,285.3,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-07-30,,63.51,75.99,6,300.0,286.5,morning,forest fire northeast of Noyabrsk
+1982-07-05,,60.69,73.00,6,311.3,291.9,afternoon,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-08-03,,59.64,60.47,6,299.7,283.7,morning,"one day only, probably a forest fire"
+1982-08-12,,61.10,62.99,14,312.1,282.8,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-08-14,,60.66,72.55,7,296.6,279.0,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-08-20,,63.07,74.41,12,301.4,275.5,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"
+1982-08-31,,55.27,61.41,14,297.0,287.1,morning,"hot in other months of 1982 or 1983 too: flare, works or repeated fires"

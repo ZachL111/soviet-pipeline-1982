@@ -1,0 +1,535 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+% Figure 1 uses the pictures in figures/ and a table in data/. Figure 2 is drawn from tables in data/.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\definecolor{amber}{RGB}{224,138,0}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Damaged Forest at the Site of the Soviet Gas Pipeline Explosion of 10 March 1982},
+    pdfsubject={A patch of damaged forest at the place of a Soviet gas pipeline explosion named in a declassified text},
+    pdfkeywords={gas pipeline explosion, Urengoy, 1982, Landsat, MSS, NOAA-7, declassified documents}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\hyphenation{Urengoy Tobolsk}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\um}{\textmu m}
+\newlength{\panel}\setlength{\panel}{.236\textwidth}
+\newcommand{\pic}[1]{\begin{tikzpicture}[baseline=(p.south)]
+  \node[inner sep=0] (p) {\includegraphics[width=\panel]{figures/#1.png}};
+  \begin{scope}[amber, line width=.9pt]
+    \draw (p.center) ++(.52,0) -- ++(.26,0);  \draw (p.center) ++(-.52,0) -- ++(-.26,0);
+    \draw (p.center) ++(0,.52) -- ++(0,.26);  \draw (p.center) ++(0,-.52) -- ++(0,-.26);
+  \end{scope}
+  \draw[black!45, line width=.3pt] (p.south west) rectangle (p.north east);
+\end{tikzpicture}}
+\pgfplotsset{kind is/.style={x filter/.code={\edef\here{\thisrow{kind}}\edef\want{#1}\ifx\here\want\else\def\pgfmathresult{inf}\fi}}}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.7}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil\textsc{Damaged forest at a pipeline explosion site of 1982}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil\textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Damaged Forest at the Site of the Soviet\\[3pt]
+  Gas Pipeline Explosion of 10 March 1982\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+A review of the Central Intelligence Agency of April 1982, released in 2016, reports an explosion of extremely high intensity and long duration
+on a new gas pipeline between the Urengoy field and Perm on 10~March 1982. It names the place: 400~km north of Sverdlovsk, where the new
+line runs about 1~km from three older ones. Only one stretch of 4~km on the map fits. Landsat images of August and September 1982 and of June
+1983 show damaged forest there on both sides of the pipe, 19 to 27~ha with the larger part in the west, the size of an ordinary burst of a large pipeline.
+The images alone show neither the cause nor the day. None is usable between 30~July 1981 and 5~August 1982, and more than half of the
+darkness of the place is older. People worked there in the same months and may have cut or burnt the forest. The measure
+fixed beforehand failed, and other places along the lines change as much. The link rests on the place, which the text names,
+and on the position and size of the patch. We also searched the two trunk lines from Urengoy for a much larger scar, such as the explosion of three
+kilotons in the summer of 1982 described by T.~C.~Reed might have left. Along 1,456~km there is none, and about 1,850~km could not be judged. A burst
+like that of 10~March would escape this search. Nothing here shows what Reed remembered, and nothing shows sabotage.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In 2004 Thomas C.~Reed, formerly on the staff of the National Security Council, described the explosion of a Soviet gas pipeline as ``the most monumental
+non-nuclear explosion and fire ever seen from space''~\cite{reed}. Infrared satellites had reported it, he wrote, and the intelligence chief of the
+Air Force had rated it at three kilotons. He blamed manipulated software and gave no date. In an interview he named the
+summer of 1982~\cite{hoffman}, a newspaper column named June~\cite{safire}.
+
+A text of the Central Intelligence Agency (CIA) reports a strong explosion on such a pipeline on 10~March 1982 and names the place~\cite{cia}.
+Do civilian satellite images show a trace there? And do they show a much larger scar along the two trunk lines that left Urengoy at that time?
+
+\begin{result}\label{res:main}
+A CIA text of April 1982 places an explosion of 10~March 1982 on a stretch of 4~km of the new gas pipeline from Urengoy to Perm. On this
+stretch Landsat images of August 1982, September 1982 and June 1983 show damaged forest on both sides of the pipe, 19 to 27~ha in all with the larger part in the west, centred at 60.4220~N, 60.2625~E. The damage is not seen on 30~July 1981, but the ground was already darker than the forest around it,
+by half to three quarters of the later amount. The images show neither the cause nor the day. They place the change between 30~July 1981
+and 5~August 1982, and in the same months people worked at this place.
+\end{result}
+
+\subsection{Earlier work}\label{sec:earlier}
+
+G.~W. Weiss, who took part in the American deception programme, wrote in 1996 that flawed turbines were installed on a gas
+pipeline~\cite{weiss}. The article mentions no explosion, but at other times he spoke of a ``huge explosion'' in Siberia~\cite[p.~15]{hdiplo}. Reed himself later said that ``it could be there was an explosion, but it was not a result of a Trojan horse~\dots\ Whether it was true or not I do not know''~\cite{zetter}, and that the explosion he
+remembered and the one that Weiss described may not be connected~\cite{french}. The same report adds that the North American air defence command had no records of a massive
+blast in Siberia in the two years around the supposed date. R.~Ranich, an expert on gas pipelines, said in a film that there were no satellite photographs of it~\cite[p.~41]{hdiplo}. V.~Pchelintsev, a former officer of the KGB in Tyumen, spoke of an accident
+near Tobolsk in April 1982, on the line from Urengoy to Chelyabinsk, and blamed poor construction~\cite{trud,medetsky}. Others point to a fire, and possibly an explosion, at a compressor station near Nadym in December 1983~\cite[pp.~9, 24, 38]{hdiplo}, which we do not examine. Engineers and
+historians have doubted or rejected the story~\cite{zakhmatov,hdiplo,artemenko}.
+
+The thought that Reed's story goes back to an ordinary accident is not ours. Pchelintsev said in March 2004 that the book appears to refer to the accident near Tobolsk~\cite{medetsky}, and that American satellites may well have recorded it~\cite{trud}. Dujmovic, then a historian at the CIA, wrote in 2016 that at least
+one gas pipeline disaster occurred in 1982 and that the agency apparently had nothing to do with it~\cite{dujmovic}. Trachtenberg, who cites him, added in 2024 that there might have been another blast in 1982, ``having nothing to do with the pipeline'', and that ``this might have been the explosion Reed remembered''~\cite[p.~9]{hdiplo}. None of them names the CIA page used here. Painter, too, wrote of an explosion on a gas pipeline in Siberia in 1982~\cite[p.~8]{hdiplo}. In the forum he cites the report on Pchelintsev for it~\cite[p.~38]{hdiplo}, so he means the accident near Tobolsk. We could not read the note in his text of 2021. We searched the web in English and Russian, Crossref, DataCite
+and GitHub for a comparison of that page with civilian satellite images and found none. One may still exist.
+
+\section{The place}\label{sec:place}
+
+Page~4 of the Imagery Analysis Monthly Review of April 1982~\cite{cia} says: ``On 10 March 1982 an explosion destroyed a 250-meter
+section of a new, large-diameter natural gas pipeline''. A source whose name is blacked out had detected ``an explosion of extremely high
+intensity and long duration'' at ``400 kilometers (km) north of Sverdlovsk''. Trucks with new sections of pipe were seen, and the line was
+quickly repaired. The new line, absent in June 1980, follows three older ones ``except for a 4 km segment'', where it is ``separated from
+the other three by about 1~km''. The explosion occurred there. The cause could not be determined. The writers thought of ``faulty welds or
+thermal stress from the arctic climatic conditions''. The caption of a blacked-out picture is dated 12~March. The heading says ``Western Siberia'', where the gas field lies. The place 400~km north of Sverdlovsk is on the eastern side of the Urals.
+
+On today's map~\cite{osm} the first line of 1420~mm on the northern route from Urengoy, called Urengoy to Petrovsk, follows three older lines through the northern Urals.
+Between Urengoy and Perm it leaves them by more than 200~m, and by 0.5 to 1.6~km at most, in ten places. One of them is 400~km from Sverdlovsk. There the line runs apart for 4.0~km, at most 1.05~km away. With a limit of 150~m in place of 200~m it is 4.3~km, the length used in Section~\ref{sec:comparison}. Its neighbours do not fit. At 325~km the lines part for 18~km, and at 500~km for 1.4~km. The stretch at 400~km is the site. It lies about 30~km south of the town of
+Ivdel. We wrote it down from the text and the map before we opened an image of it. The centre used below, 60.4216~N, 60.2628~E, was then
+taken from the images.
+
+The images agree with the history of the line. In October 1980 its strip is as dark in red light as the land beside it. In February 1981 it has 1.16~times the
+light, in July 1981 1.25~times and in August 1982 1.71~times. A newspaper of Nizhnyaya Tura, 200~km farther south, wrote on 23~January 1982 that the
+first metres had been laid there in April 1981 and that gas would flow at the end of the month~\cite{germanov}. If so, it had flowed for about five weeks on 10~March.
+
+\section{Images}\label{sec:images}
+
+We used the scanner MSS on Landsat~2 to~5 with cells of 60~m~\cite{landsat}, obtained from the Microsoft Planetary Computer. The catalogue lists 142 scenes of
+the site from 1975 to 1985. In 37 of them the site can be seen, and none of these lies between 30~July 1981 and 5~August 1982. On 7~May 1982 the ground is clear, but the image ends 4~km from the site, and on 30~June cloud lies over it. The archive of the European
+Space Agency~\cite{esa} has two in this interval, of 28~June and 3~August 1982, but both have lost the part with the site.
+
+We fitted 19 images to each other by the fine structure of the forest. Only two needed a shift of more than 45~m. In the summers of 1982 and 1983 the site is
+clear on 5~August 1982, 1~September 1982 and 16~June 1983, but not on 25~June and 2~July 1983.
+
+Two numbers describe a cell. The near infrared (0.8 to 1.1~\um) is bright over leaves and needles and falls when they are lost. The
+index is the difference of near infrared and red light divided by their sum. Cells with an index above 0.45 on 30~July 1981 count as
+forest.
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\footnotesize Near infrared, 30 July 1981 & \footnotesize 5 August 1982 & \footnotesize 1 September 1982 & \footnotesize 16 June 1983 \\[1pt]
+\pic{leaf_1981_07_30} & \pic{leaf_1982_08_05} & \pic{leaf_1982_09_01} & \pic{leaf_1983_06_16} \\[4pt]
+\footnotesize Red, snow, 8 March 1981 & \footnotesize 5 March 1983 & \footnotesize 12 March 1983 & \footnotesize Lines and patch \\[1pt]
+\pic{snow_1981_03_08} & \pic{snow_1983_03_05} & \pic{snow_1983_03_12} &
+\begin{tikzpicture}[baseline=(current axis.outer south)]
+\begin{axis}[scale only axis, width=\panel, height=\panel, xmin=-1.5, xmax=1.5, ymin=-1.5, ymax=1.5, ticks=none,
+  axis line style={black!45, line width=.3pt}, clip=true, outer sep=0pt, clip mode=individual]
+\fill[amber!32] (axis cs:-.014,.045) circle [radius=0.271];
+\draw[amber, densely dashed, line width=.6pt] (axis cs:-.014,.045) circle [radius=0.390];
+\foreach \k in {punganizhnyayatura3,igrimserovnizhnytagil,srtoural2}
+  {\edef\next{\noexpand\addplot[black!45, line width=.6pt] table[x=\k_x, y=\k_y, col sep=comma] {data/figure_1.csv};}\next}
+\foreach \k in {powerlinecheremukhovobelka1,powerlinecheremukhovobelka2}
+  {\edef\next{\noexpand\addplot[black!60, densely dotted, line width=.7pt] table[x=\k_x, y=\k_y, col sep=comma] {data/figure_1.csv};}\next}
+\foreach \k in {pitroad1,pitroad2,pitedge}
+  {\edef\next{\noexpand\addplot[black, line width=.5pt] table[x=\k_x, y=\k_y, col sep=comma] {data/figure_1.csv};}\next}
+\addplot[ink, line width=.5pt] table[x=urengoynovopskov_x, y=urengoynovopskov_y, col sep=comma] {data/figure_1.csv};
+\addplot[ink, line width=1.3pt] table[x=urengoypetrovsk_x, y=urengoypetrovsk_y, col sep=comma] {data/figure_1.csv};
+\node[font=\scriptsize, text=black!65, rotate=90, anchor=south, inner sep=1pt] at (axis cs:-.84,-.10) {older lines};
+\node[font=\scriptsize, text=ink, anchor=west, inner sep=1pt] at (axis cs:.50,1.28) {new line};
+\node[font=\scriptsize, text=black!70, anchor=west, inner sep=1pt] at (axis cs:.26,-.98) {power lines};
+\node[font=\scriptsize, anchor=south, inner sep=1pt] at (axis cs:-.50,.17) {pit};
+\end{axis}
+\end{tikzpicture} \\
+\end{tabular}
+\caption{The site, 3 by 3~km, north up. Orange marks point to the centre. Each image is divided by its value in the forest around. The near
+infrared runs from 0.55 (black) to 1.25 (white), red light in snow from 0.5 to 2.5. In the sketch the thin line beside the new one is the next one, to Novopskov. The orange disc has the mean size of the patch, the dashed circle the heat radius of 390~m (Section~\ref{sec:size}). On
+16~June 1983 one sweep of the scanner, 0.6 to 1.1~km north of the centre, is wrong and hides the strip. Images: U.S. Geological Survey. Lines: OpenStreetMap contributors.}
+\label{fig:site}
+\end{figure}
+
+\section{The patch in summer}\label{sec:summer}
+
+\subsection{What was fixed beforehand, and what failed}\label{sec:rule}
+
+The rules were saved before we opened any image of these lines. They asked for a connected patch of at least 3~ha on this stretch in which the
+index fell by 0.15 more than in the forest around, and which is not a strip along the line. The site fails this test. The patch
+hangs together with the strip that was cleared for the next pipeline, and away from the strip 0.2 to 0.7 patches of its size are expected in 4.3~km without an explosion.
+
+After looking at the images we fixed a second measure, the two-sided fall. It is the median fall of the index in the forest cells
+90 to 300~m from the pipe on each side and within 180~m of a point along it, less the median of all forest. The weaker of the two sides counts. This measure was made
+with the site in view.
+
+\subsection{The change}\label{sec:change}
+
+In all three clear images the index fell on both sides of the pipe, by 0.086 to 0.134 in the west and by 0.090 to 0.128 in the east (Table~\ref{tab:site}). Red light
+rose by only 0.004 to 0.012, while the bare strip is 0.032 to 0.035 brighter than the land beside it. So trees were damaged or lost, but no bare ground like that of the strip took their place. Shadow or standing water would
+have darkened red light too.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\caption{The site in summer and in snow, west (W) and east (E) of the pipe. Near infrared and red are divided by their value in the forest
+around, 0.6 to 1.5~km away. The fall of the index is counted from 30~July 1981. The zones lie 90 to 300~m from the pipe in summer, and in snow 90 to 210~m in the west and 150 to 270~m in the east. The image of 6~August 1984 is hazy, which weakens its contrasts. The last columns give how many of 517~places in the forest around
+brightened at least as much.}
+\label{tab:site}
+\begin{tabular}{@{}lrrrr@{\hspace{26pt}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Near infrared} & \multicolumn{2}{c@{\hspace{26pt}}}{Fall of index} & & \multicolumn{2}{c}{Red} & \multicolumn{2}{c}{Places} \\
+\cmidrule(lr){2-3}\cmidrule(l{4pt}r{26pt}){4-5}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Summer & W & E & W & E & Snow & W & E & W & E \\
+\midrule
+21 July 1976 & 0.86 & 0.84 & & & 18 February 1981 & 0.95 & 0.81 & & \\
+30 July 1981 & 0.84 & 0.82 & & & 8 March 1981 & 1.01 & 0.87 & & \\
+5 August 1982 & 0.71 & 0.66 & 0.134 & 0.128 & 8 February 1983 & 1.27 & 0.96 & 23 & 53 \\
+1 September 1982 & 0.75 & 0.69 & 0.086 & 0.090 & 24 February 1983 & 1.14 & 0.95 & 32 & 38 \\
+16 June 1983 & 0.77 & 0.71 & 0.103 & 0.107 & 5 March 1983 & 1.56 & 0.89 & 2 & 118 \\
+6 August 1984 & 0.91 & 0.79 & 0.015 & 0.081 & 12 March 1983 & 1.35 & 0.93 & 5 & 37 \\
+22 June 1985 & 0.84 & 0.74 & 0.079 & 0.149 & & & & & \\
+9 August 1985 & 0.89 & 0.76 & 0.024 & 0.074 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fall is centred near the pipe. It is 0.119 to 0.159 at 120 to 180~m from the centre, half of this at 294 to 312~m, and at most 0.018 at 360 to 420~m. On the 16~km of the line that we measured, the near infrared lost most within 60~m of the centre, on both sides and in all three images (Figure~\ref{fig:lines}). The zones here are 90 to 300~m in the west and 150 to 330~m in the east, where the strip was widened. In the west the site stands out clearly, in the index too. In the east it does not. Other places come within 0.002 and 0.003 of it in two images, with 90 to 300~m one of them loses more in June 1983, and in the index other places fell more in all three images. We also measured 317 to 518~places on a lattice
+in the forest around. None of them lost as much on both sides. The weaker side reaches 0.049 to 0.063 at most, against 0.093 to 0.123 at the site.
+
+The place was dark before. On 30~July 1981 the near infrared on both sides was already 0.82 to 0.84 of that of the forest around, about the same as in 1976.
+In 1982 and 1983 it was 0.66 to 0.77. So 0.53 to 0.72 of the later darkness is old. Seven to eleven of the lattice places were as dark before, and none of them shows the fall. In 1984 and 1985 the
+fall is smaller in the west. In the east it lasts, but there the strips of further pipelines reach the zone.
+
+\section{The site in snow}\label{sec:snow}
+
+When snow lies, closed forest is dark and open ground is bright. West of the pipe, 90 to 210~m away and off the roads of the pit, red light was 0.95 and 1.01~times that of the
+forest around in early 1981 and 1.14 to 1.56~times in early 1983 (Table~\ref{tab:site}). Trees were missing there. The zone in the east lies farther out, at 150 to 270~m, because the strip was widened on that side. There red light rose only from 0.81 and 0.87 to 0.89 to 0.96. At equal distances the two sides hardly differ. At 90 to 150~m red light rose 1.52~times in the west and 1.49~times in the east, at 150 to 270~m 1.13 and 1.10~times. Close to the pipe the widened strip explains the rise in the east. In the west the map has no further line. So the snow shows missing trees only within about 200~m west of the pipe. Farther out most trees still stood on both sides, and the loss in summer means that they had lost leaves and needles. The zones are small, 6 cells in the west and 11 in the east. In the forest around, 2 to 32 of 517~places rose as much as the west side, 37 to 118 as much as the east side, and 1 to 13 on both.
+
+Between 1.2~km south and 2.5~km north of the centre, the west side brightened most within 180~m of the centre in all four images, the east side within 60~m
+in three. We looked at this after the site was known.
+
+\section{Comparison places along the lines}\label{sec:comparison}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{7pt}
+\caption{Places along the lines that change as much as the site. The last column is the number expected in 4.3~km without an explosion. A half disc has a radius of 390~m and lies on one side of the line. A strip is seen where the images show one within 150~m of the mapped line. The first five rows use the images of 1982 to 1985.}
+\label{tab:counts}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Measure & Site & Places & Length, km & Expected \\
+\midrule
+Two-sided fall, smallest of the images & 0.043 & 23 & 1,439 & 0.069 \\
+\quad only where a strip is seen & 0.043 & 10 & 989 & 0.043 \\
+\quad best point within 240~m & 0.073 & 4 & 1,439 & 0.012 \\
+\quad best point within 240~m, where a strip is seen & 0.073 & 2 & 989 & 0.009 \\
+\quad season from 15~June instead of 20~June & 0.086 & 3 & 1,685 & 0.008 \\
+Half discs, loss of the index, mean of the images & 0.049 & 71 & 1,390 & 0.220 \\
+\quad with the images of 1984 and 1985 & 0.049 & 166 & 2,637 & 0.271 \\
+\quad only where a strip is seen & 0.049 & 17 & 850 & 0.086 \\
+\quad near infrared instead of the index & 0.043 & 246 & 1,390 & 0.761 \\
+Half discs, loss in units of the scatter & 2.38 & 15 & 1,386 & 0.047 \\
+\quad with the images of 1984 and 1985 & 2.38 & 30 & 2,629 & 0.049 \\
+\quad only where a strip is seen & 2.38 & 6 & 846 & 0.030 \\
+\quad smallest instead of the mean of the images & $-0.10$ & 430 & 1,386 & 1.334 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+How often does land beside these lines change in this way without an explosion? We measured points 120~m apart along the two trunk lines and a short piece of the branch
+to Ukhta, in the images of 1982 and 1983 and, for comparison, of 1984 and 1985 (Table~\ref{tab:counts}). Each point needed two images. This condition, the season from 20~June, a limit for noise, a rise
+of red of at most 0.02 and a distance of 1~km between places were fixed only after first results were known.
+
+Our first count expected 0.003~places. It was wrong. The site was allowed its value in two images chosen by eye, while all others had to reach it in images chosen by the program.
+Measured like the others, the site has 0.043. The rules asked for fewer than one such place in 20 stretches of 4.3~km, or 0.05. The two-sided fall gives 0.069, or 0.056 with the images of 1982 and 1983 alone. The first measure in half discs, which a separate AI session had written
+down before it computed any value, gives 0.220. All counts below 0.05 come from variants made later. Nineteen more variants, not in the table, give 0.008 to 2.0. For the site the program had also taken the clouded image of 25~June 1983, which
+explains the negative value in the last row.
+
+So the change is not rare enough to stand on its own. Without the CIA page nobody could pick out this place as the mark of an explosion.
+
+\section{The size}\label{sec:size}
+
+The part of the patch where the loss exceeds half of its deepest value covers 19.1~ha in the index, 14.0 of them west of the pipe and 5.0 east of it. In the near infrared it is 16.6~ha in the west and, apart from it, 5.8~ha in the east. The separate session found 20 to 27~ha with other limits. We therefore give 19 to 27~ha, the area of a circle of 246 to 293~m radius.
+
+The safety rules of the United States~\cite{cfr} define a radius around a gas pipe within which the heat of a burst can do serious harm, $r=0.69\sqrt{pd^2}$, with $r$ in feet, the pressure $p$
+in pounds per square inch and the diameter $d$ in inches. For 1420~mm and 75~atmospheres it is 390~m, a circle of 48~ha. The pressure is that of the sister line to Chelyabinsk~\cite{artemenko}. In the first weeks it may have been lower, and the radius smaller. The patch has 0.63 to 0.75 of this radius. The report behind the
+formula~\cite{stephens} lists the burnt ground of bursts in Canada. At Latchford, Maple Creek and Rapid City it was 4.8, 8.5 and 19.6~ha. The radii of these areas are 0.51, 0.54 and 0.95 of the heat radius of those pipes. At Rapid City a second pipe burst as well. Heat reached farther, over 7.5~ha at Latchford and 80~ha at Rapid City. The patch thus has the size that an ordinary burst of such a pipe would leave.
+
+\section{Other explanations}\label{sec:others}
+
+\subsection{People at work}\label{sec:works}
+
+This is the strongest other explanation. A pit, already seen in 1976, lies 370 to 600~m west of the pipe. Two roads lead from it to the pipe. One ends 35~m from the pipe and 50~m from the centre of the patch, the other 11~m from the pipe and 290~m from the centre, at the southern rim. The ground at the pit end of the northern road had 1.04~times the red light of the forest in July 1981 and 1.41~times in August 1982, so it was laid bare in these months. In the same months the strip was widened to the
+east for the line to Novopskov, which passes 79~m from the centre. Two power lines cross 0.7~km to the south. Workers may have felled trees here and burnt the branches. The road may also belong to the
+repair after the explosion.
+
+The shape of the patch gives this some support. By the measure of Section~\ref{sec:size} it reaches 390~m to the west, up to the edge of the pit, but only 170~m to the east, and its centre lies 85~m west of the pipe. Works alone fit less well with damage on both sides of the pipe that leaves many trees standing. Without the cells within 80~m of the
+roads and of the edge of the pit, the fall in the west is still 0.067 to 0.103. A forest fire in the summer of 1981 or 1982 could look the same as well. Unless the workers lit it, it would have started at this place by coincidence.
+
+\subsection{No heat seen from NOAA-7}\label{sec:noaa}
+
+The weather satellite NOAA-7 passed over the site in clear sky ten times on 10 and 11~March 1982~\cite{larc}. In its channel at 3.7~\um\ no pass shows heat. The largest excess at night is
+0.009~W/(m$^2$\,sr\,\um), and the limit in our rules is 0.15. This says little about a short fire, since the recorder on board kept every third line and four of five samples. Of 100~fires of one hour that begin at random times of 10~March, 90 to 94
+would be missed. For six hours it is 55 to 62, for twelve 25 to 33, and for a whole day 3 to 6. A fire of some hours fits.
+
+\section{A much larger scar}\label{sec:large}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline]
+\begin{axis}[name=curves, width=.56\textwidth, height=5.8cm, xmin=-7.6, xmax=9.2, ymin=-42, ymax=42, axis lines=left, axis line style={-, black!60},
+  tick align=outside, tick style={black!60}, xtick={-6,-3,0,3,6,9}, ytick={-40,-20,0,20,40}, label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  xlabel={Distance from the centre along the line, km}, ylabel={Change of near infrared, thousandths}, ylabel style={yshift=-3pt},
+  legend style={at={(.99,.0)}, anchor=south east, draw=none, fill=none, font=\footnotesize, legend cell align=left, row sep=-2pt}, unbounded coords=jump]
+\fill[amber!22] (axis cs:-.27,-42) rectangle (axis cs:.27,42);
+\draw[black!35, line width=.4pt] (axis cs:-7.6,0) -- (axis cs:9.2,0);
+\addplot[ink, line width=1pt] table[x=km, y=west, col sep=comma] {data/figure_2.csv};
+\addlegendentry{west of the pipe}
+\addplot[black!48, line width=1pt] table[x=km, y=east, col sep=comma] {data/figure_2.csv};
+\addlegendentry{east of the pipe}
+\end{axis}
+\begin{axis}[at={(curves.outer north east)}, anchor=outer north west, xshift=6pt, scale only axis, width=.385\textwidth, height=5.4cm, xmin=-700, xmax=560, ymin=-590, ymax=720,
+  ticks=none, axis line style={draw=none}, clip=false, only marks,
+  legend style={at={(-.02,1.0)}, anchor=north west, draw=none, fill=none, font=\footnotesize, legend cell align=left, row sep=-2pt}, legend image post style={scale=1.4}]
+\addplot[mark=*, mark size=.55pt, black!30, kind is=ukhta, forget plot] table[x=x, y=y, col sep=comma] {data/figure_2_map.csv};
+\addplot[mark=*, mark size=1.05pt, ink, kind is=judged] table[x=x, y=y, col sep=comma] {data/figure_2_map.csv};
+\addlegendentry{judged}
+\addplot[mark=*, mark size=1.05pt, ink!45, kind is=weak] table[x=x, y=y, col sep=comma] {data/figure_2_map.csv};
+\addlegendentry{judged weakly}
+\addplot[mark=*, mark size=.65pt, black!45, kind is=open] table[x=x, y=y, col sep=comma] {data/figure_2_map.csv};
+\addlegendentry{not judged}
+\draw[amber, line width=1.1pt] (axis cs:-417.6,46.9) circle [radius=4.2pt];
+\draw[black!75, line width=.8pt] (axis cs:428.0,392.5) circle [radius=3.4pt];
+\node[font=\footnotesize\bfseries, text=ink, anchor=east, xshift=-5pt] at (axis cs:-417.6,46.9) {site};
+\node[font=\footnotesize, anchor=west, xshift=4pt] at (axis cs:428.0,392.5) {fire};
+\node[font=\footnotesize, anchor=south] at (axis cs:440,678) {Urengoy};
+\node[font=\footnotesize, anchor=west, xshift=10pt] at (axis cs:306,150) {Surgut};
+\node[font=\footnotesize, anchor=north west] at (axis cs:15,-190) {Tobolsk};
+\node[font=\footnotesize, anchor=west, xshift=3pt] at (axis cs:-300,-560) {Chelyabinsk};
+\node[font=\footnotesize, anchor=south, yshift=1pt] at (axis cs:-399,-351) {Sverdlovsk};
+\node[font=\footnotesize, anchor=south, yshift=2pt] at (axis cs:-634,-221) {Perm};
+\node[font=\footnotesize, text=black!60, anchor=north west] at (axis cs:-690,365) {to Ukhta};
+\addplot[mark=square*, mark size=1.3pt, black, kind is=Sverdlovsk, forget plot] table[x=x, y=y, col sep=comma] {data/figure_2_map.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: change of the near infrared beside the pipe from July 1981 to the three clear images of 1982 and 1983 (mean), in windows of 390~m, 90 to 300~m from the pipe in the west and 150 to 330~m in the east. The orange band has the mean size of the patch. The peak at $-0.6$~km comes from a spot that was dark only on 30~July 1981. Right: the two trunk lines from Urengoy, in pieces of 8~km. A piece counts as judged if clear summer images before and after exist and
+enough of the land is forest. The fire is that near Noyabrsk.}
+\label{fig:lines}
+\end{figure}
+
+What would an explosion far larger than an ordinary burst leave? The gas cloud that exploded near Ufa in the night of 3~June 1989 burnt 250~ha according to the press~\cite{ufa}, and our method gives 205 to 265~ha.
+We therefore searched for round scars of 40~ha or more. The rules had named 25~ha, but we followed up only the larger patches. The scar at the site is smaller.
+
+Two trunk lines left Urengoy. The northern one runs 1,836~km by way of Nadym, Punga, Ivdel and Perm, the southern one 1,748~km by way of Surgut and Tobolsk to Chelyabinsk. The map of the southern
+line has gaps of 325~km. Elsewhere the bright strip, averaged over 100~km, lies within 60~m of the mapped line in 32 of 34~sections. We compared clear summer images of 1982 and 1983 with the latest clear ones before, within 2.2~km of the lines. Forest and
+images allow a judgement for 1,048~km of the northern and 408~km of the southern line, all north of 57.5~N (Figure~\ref{fig:lines}). Farther south 280~km can be judged only weakly,
+because fields change every year. About 1,850~km remain open: bog and tundra, cloud, and the gaps of the map. The branch to Ukhta was not tested.
+
+The search gives 239 places with a patch of 40~ha or more. At 215 of them another image of the same summer or a later one does not show the loss. The other 24, looked at one by one, are building sites, clear-cuts,
+fields, river banks, a cloud shadow, a dark patch from the winter or spring of 1983, and a forest fire. None is a round patch on a line.
+
+The forest fire burnt beside the southern line near 63.53~N, 75.93~E, northeast of Noyabrsk. Nothing is seen on 9~August 1981. On 26~July 1982 a long and ragged
+area of 289~ha is burnt, all east of the line. By 2~September about 2,400~ha are burnt on both sides, and heat is seen from 28 to 30~July. Very probably it is an ordinary forest fire of unknown cause.
+
+We searched for heat in daily composites of NOAA-7~\cite{app,patmosx}. In 254 usable nights of 1982 five places within 15~km of the lines pass the limit. Four are bad data or twilight. The fifth, on 31~August at 61.29~N, 63.11~E, is warm on one night only
+and stays unexplained. June has no dark nights so far north. There a place was seen in clear sky 12 times in the morning and 10.5 times in the afternoon on average, and every warm spot is a known flare, a steel works or a small sunlit cloud.
+In July and August two more spots, probably forest fires, were hot on one day each, 10 and 6~km from the lines. A fire that burnt out between two looks is missed.
+
+Near Tobolsk 34 night passes of April 1982 show no heat on the line, but the archive has a gap from 9 to 18~April. There we also searched for scars of 4~ha or more. By the
+rule used, the patch of the site has 15 to 30~ha. Of the 200~km of line within 100~km of the city 144 could be judged. Other images rule out 113 of the 163 places found. The other 50, looked at one by one, are river meadows, building sites, clear-cuts,
+fields, other strips and cloud shadows, and none is a round patch of damaged forest. The bulletin of the International Seismological Centre~\cite{isc}
+has no event of 1982 within 100~km of the lines.
+
+\section{What this means for Reed's account}\label{sec:reed}
+
+The CIA page shows that American intelligence did notice a strong explosion on a large Soviet gas pipeline in 1982. Three kilotons of TNT are 12.6~TJ. This is the heat of the gas in
+2.7~km of a pipe of 1420~mm at 75~atmospheres, which holds 93~tonnes, or 4.7~TJ, per kilometre. If the figure of three kilotons came from infrared light, an ordinary burst could have given it. This is our own estimate. We do not know how the figure was made.
+
+Other points speak against a connection. The page names March, and Reed named the summer, though he said in 2010 that his date may not be accurate~\cite[p.~24]{hdiplo}. According to the same interview the explosion was not seen from space but detected electronically~\cite[pp.~23, 24]{hdiplo}. Then our estimate from infrared light does not apply. The page calls a major disruption of the gas supply unlikely, thinks of welds or cold as the cause, and has, as far as it can be read, no word of kilotons, of an alarm or of sabotage. The patch has the size of an ordinary burst. A larger scar is not found, but
+about half of the lines could not be judged. We leave open whether the explosion of 10~March is the event that Reed remembered. The images do not show its cause.
+
+Film of the reconnaissance satellite KH-9 could decide more. It showed details of about a metre, mission 1217 flew from May to December 1982, and the outline map of all released film covers the site~\cite{khnine}. We have not seen the film, whose frames are listed only behind a login. A crater or a repaired piece of 250~m in the middle of the patch would tie it to the explosion. Yards, stumps and straight edges would speak for works.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item The day and the explosion itself rest on the CIA page, parts of which are blacked out. The images leave twelve months open.
+  \item The two-sided fall was chosen with the site in view, the rule fixed before failed, and the counts of Table~\ref{tab:counts} do not make the site rare.
+  \item More than half of the darkness is older, people worked there in the same months, and the patch reaches up to their pit.
+  \item We tested the measures on two bursts of May 1981 known from an archive~\cite{artemenko}. The test is undecided, because clear images are few and the zero point of its kilometres is unknown.
+  \item The pressure is that of the sister line, and the area of the patch depends on the limit.
+  \item Half of the two lines could not be judged for very large scars, and smaller ones were searched only near the site and near Tobolsk. Other Soviet pipelines, images of Nimbus~7 and records of infrasound were not examined.
+  \item The books~\cite{reed,zetter} and the column~\cite{safire} are quoted from other texts. The rules were saved on our own computer, without an outside time stamp.
+\end{enumerate}
+
+\section{Data and verification}\label{sec:verification}
+
+The directory \code{data/} holds the raw counts of 22 image pieces, the lines, and tables. From them \code{verify.py} recomputes the numbers of Sections~\ref{sec:place} to~\ref{sec:reed}. It measures the patch, its size, the lattice places and the fire near Noyabrsk from the raw counts. The counts of Table~\ref{tab:counts} and the check of the map start from values at every point along the lines, made from about 6,000 image pieces that are not included. It only reads the partings of the lines, the clouds and edges of the images, the verdicts by eye, the places of heat, the scar near Ufa, the share of the ground that NOAA-7 saw, and the earthquake bulletin.
+
+\section*{AI assistance and verification}
+\addcontentsline{toc}{section}{AI assistance and verification}
+
+Zachary J. Lewis is the sole author. The author credits \textbf{Claude Opus 5.6} (Anthropic) as an AI research assistant. AI tools searched the literature, wrote the programs, and prepared the manuscript under the author's direction. A separate AI session, which knew the claimed place but had not opened our files, found the place again from the text and the map, and the patch in the images. It then corrected the first count of Section~\ref{sec:comparison} and pointed to the snow images, the older darkness and the works. A third session refereed the draft. It pointed to the unequal zones and the larger western part of the patch and corrected Section~\ref{sec:earlier}. We recomputed these numbers. This is a research preprint. It has not been reviewed by a human expert.
+
+\section*{Acknowledgements}
+
+Landsat data are from the U.S. Geological Survey by way of the Microsoft Planetary Computer, NOAA-7 data from NOAA, lines from OpenStreetMap contributors (Open Database License).
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{.4pt}\setlength{\parskip}{0pt}
+\bibitem{reed}
+T.~C. Reed,
+At the Abyss,
+Ballantine Books, 2004, 266--269 (not seen; quoted from~\cite{hdiplo}).
+
+\bibitem{hoffman}
+D.~E. Hoffman,
+Reagan approved plan to sabotage Soviets, Washington Post, 27~February 2004, reprinted as CIA slipped bugs to Soviets,
+\href{https://www.nbcnews.com/id/wbna4394002}{nbcnews.com}.
+
+\bibitem{safire}
+W.~Safire,
+The Farewell Dossier,
+New York Times, 2~February 2004 (read in Russian in~\cite{trud}).
+
+\bibitem{cia}
+Central Intelligence Agency,
+Imagery Analysis Monthly Review, April 1982, page~4, document C06464712, released 2016,
+\href{https://www.cia.gov/readingroom/docs/imagery\%20analysis\%20monthly\%20\%5B14842448\%5D.pdf}{cia.gov/readingroom}.
+
+\bibitem{weiss}
+G.~W. Weiss,
+Duping the Soviets: The Farewell Dossier,
+\href{https://www.cia.gov/resources/csi/studies-in-intelligence/1996-2/the-farewell-dossier/}{Studies in Intelligence} (1996).
+
+\bibitem{zetter}
+K.~Zetter,
+Countdown to Zero Day,
+Crown, 2014, 199 (not seen; quoted from~\cite[p.~15]{hdiplo}).
+
+\bibitem{french}
+A.~French,
+The secret history of a Cold War mastermind,
+\href{https://www.wired.com/story/the-secret-history-of-a-cold-war-mastermind/}{Wired}, 11~March 2020.
+
+\bibitem{trud}
+The Trojan horse from the stable of the CIA, in Russian,
+\href{https://www.trud.ru/article/04-03-2004/68704_x.html}{Trud}, 4~March 2004.
+
+\bibitem{medetsky}
+A.~Medetsky,
+KGB veteran denies CIA caused '82 blast,
+\href{https://www.themoscowtimes.com/archive/kgb-veteran-denies-cia-caused-82-blast}{The Moscow Times}, 18~March 2004.
+
+\bibitem{zakhmatov}
+V.~D. Zakhmatov and others,
+The explosion that did not happen, in Russian,
+\href{http://ogas.kiev.ua/perspective/vzryv-kotorogo-ne-bylo-581}{ogas.kiev.ua}, 2011.
+
+\bibitem{hdiplo}
+Forum on Marc Trachtenberg, ``Operation Farewell and the Siberian Pipeline Explosion'',
+\href{https://issforum.org/to/CIII-2}{\mbox{H-Diplo}/RJISSF Commentary III-2}, 20~November 2024.
+
+\bibitem{artemenko}
+R.~V. Artemenko,
+Thomas Reed on CIA sabotage on Soviet gas pipelines: reality or legend?, in Russian,
+\href{https://doi.org/10.24412/2308-264x-2025-4-125-131}{Sovremennaya nauchnaya mysl} (2025), no.~4, 125--131.
+
+\bibitem{dujmovic}
+N.~Dujmovic,
+review of The Billion Dollar Spy,
+\href{https://www.cia.gov/resources/csi/static/The-Billion-Dollar-Spy.pdf}{Studies in Intelligence} \textbf{60} (2016), no.~1.
+
+\bibitem{osm}
+OpenStreetMap contributors,
+\href{https://www.openstreetmap.org/copyright}{gas pipelines and power lines}, read 26~December 2026.
+
+\bibitem{germanov}
+A.~Germanov,
+On the route, in Russian,
+Vpered k kommunizmu, 23~January 1982,
+\href{https://ural-kraeved.ru/lalpu-history.html}{ural-kraeved.ru}.
+
+\bibitem{landsat}
+U.S. Geological Survey,
+Landsat 1-5 MSS Level-1, Collection~2.
+\doi{10.5066/P9AF14YV}.
+
+\bibitem{esa}
+European Space Agency,
+\href{https://landsat-diss.eo.esa.int/socat/LandsatMSS}{catalogue of the Landsat MSS archive}, read 26~December 2026.
+
+\bibitem{cfr}
+Code of Federal Regulations, title~49, section 192.903,
+\href{https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-O/section-192.903}{ecfr.gov}.
+
+\bibitem{stephens}
+M.~J. Stephens,
+A Model for Sizing High Consequence Areas Associated with Natural Gas Pipelines,
+\href{https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/docs/technical-resources/pipeline/gas-transmission-integrity-management/61586/gri-00-0189-model-sizing-hcas-natural-gas-pipelines.pdf}{report GRI-00/0189}, Gas Research Institute, 2000, Table~3.1.
+
+\bibitem{larc}
+P.~Minnis, K.~Bedka,
+Cloud and Clear-Sky Radiation Properties, 2015.
+\doi{10.7289/V5HT2M8T}.
+
+\bibitem{app}
+J.~Key, Y.~Liu, X.~Wang,
+AVHRR Polar Pathfinder, version~2, 2019.
+\doi{10.25921/x2x1-jr34}.
+
+\bibitem{patmosx}
+M.~J. Foster, C.~Phillips, A.~K. Heidinger,
+PATMOS-x, version~6, 2021.
+\doi{10.7289/V5X9287S}.
+
+\bibitem{ufa}
+Current Time,
+The tragedy near Asha, in Russian, 2019,
+\href{https://www.currenttime.tv/a/ufa-train-crash-asha-disaster/29979672.html}{currenttime.tv}.
+
+\bibitem{isc}
+International Seismological Centre,
+ISC Bulletin.
+\doi{10.31905/D808B830}.
+
+\bibitem{khnine}
+U.S. Geological Survey,
+\href{https://www.usgs.gov/centers/eros/science/usgs-eros-archive-declassified-data-declassified-satellite-imagery-3}{Declassified Satellite Imagery~3}, read 26~December 2026. It misprints the launch year of mission 1217 (1982-041A) as 1981.
+\end{thebibliography}
+
+\end{document}
